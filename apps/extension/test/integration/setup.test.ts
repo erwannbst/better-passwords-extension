@@ -114,7 +114,7 @@ describe("signing in to Bitwarden on the setup page", () => {
     await click(words("continue"));
     // no app yet: why it's needed, and where to get it
     expect(heading()).toBe(words("bw_get_app"));
-    expect(button(words("download_mac_app")).getAttribute("href")).toMatch(/download\/mac/);
+    expect(button(words("download_mac_app")).getAttribute("href")).toMatch(/BUILD-SELF\.md$/);
     await click(words("back"));
     expect(heading()).toBe(words("bw_unlock_title"));
     await click(words("continue"));
