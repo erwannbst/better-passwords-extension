@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { REPO_URL, SUPPORT_EMAIL } from "../../src/config.ts";
+import { SUPPORT_EMAIL, UPSTREAM_URL } from "../../src/config.ts";
 import { reportLinks } from "../../src/ui/report.ts";
 
 const details = { version: "1.3.1", browser: "Google Chrome 141.0.7390.54", os: "macOS 26.1.0" };
@@ -7,7 +7,7 @@ const details = { version: "1.3.1", browser: "Google Chrome 141.0.7390.54", os: 
 describe("reportLinks", () => {
   it("opens the bug form with the details filled in", () => {
     const url = new URL(reportLinks(details).github);
-    expect(`${url.origin}${url.pathname}`).toBe(`${REPO_URL}/issues/new`);
+    expect(`${url.origin}${url.pathname}`).toBe(`${UPSTREAM_URL}/issues/new`);
     expect(Object.fromEntries(url.searchParams)).toEqual({ template: "bug.yml", ...details });
   });
 

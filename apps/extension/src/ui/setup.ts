@@ -5,6 +5,7 @@
 import "./setup.css";
 import type { AccountStatus } from "../accounts/types.ts";
 import {
+  BUILD_REF,
   COMPANION_CONNECT_URL,
   COMPANION_DOWNLOAD_URL,
   ICLOUD_FOR_WINDOWS_URL,
@@ -400,7 +401,7 @@ function terminalRoute(act: (route: Route) => void, switchTo: (route: Route) => 
       { class: "links" },
       other,
       h("a", {
-        href: `${REPO_URL}/blob/main/scripts/setup-mac.sh`,
+        href: `${REPO_URL}/blob/${BUILD_REF}/scripts/setup-mac.sh`,
         target: "_blank",
         rel: "noopener",
         textContent: t("setup_read_script"),
@@ -422,7 +423,7 @@ function windowsRoute(act: (route: Route) => void): Node[] {
       "p",
       { class: "links" },
       h("a", {
-        href: `${REPO_URL}/blob/main/scripts/setup-windows.ps1`,
+        href: `${REPO_URL}/blob/${BUILD_REF}/scripts/setup-windows.ps1`,
         target: "_blank",
         rel: "noopener",
         textContent: t("setup_read_script"),

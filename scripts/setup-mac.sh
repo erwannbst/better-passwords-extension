@@ -19,8 +19,8 @@
 # helper, so passwords still go through Apple's pairing and encryption. No admin rights, no
 # downloads, nothing left running.
 #
-#   See first:  curl -fsSL https://github.com/fanckush/better-passwords-extension/raw/main/scripts/setup-mac.sh | sh -s -- --dry-run
-#   Undo:       curl -fsSL https://github.com/fanckush/better-passwords-extension/raw/main/scripts/setup-mac.sh | sh -s -- --uninstall
+#   See first:  curl -fsSL https://github.com/erwannbst/better-passwords-extension/raw/self-built/scripts/setup-mac.sh | sh -s -- --dry-run
+#   Undo:       curl -fsSL https://github.com/erwannbst/better-passwords-extension/raw/self-built/scripts/setup-mac.sh | sh -s -- --uninstall
 #
 # Usage: setup-mac.sh [--uninstall] [--extension-id ID] [--user-data-dir DIR] [--dry-run]
 #   --dry-run lists the files it would write or remove, with their content, and changes nothing.
@@ -231,7 +231,7 @@ if [ -n "$unknown" ]; then
     echo "Ask for it here: $REQUEST_URL"
     echo "Until then you can try connecting it with --user-data-dir, for example:"
     printf '%s' "$unknown" | sort -u | head -n 1 | while IFS= read -r data; do
-        echo "  curl -fsSL https://github.com/fanckush/better-passwords-extension/raw/main/scripts/setup-mac.sh | sh -s -- --user-data-dir \"$data\""
+        echo "  curl -fsSL https://github.com/erwannbst/better-passwords-extension/raw/self-built/scripts/setup-mac.sh | sh -s -- --user-data-dir \"$data\""
     done
 fi
 

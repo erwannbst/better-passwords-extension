@@ -3,7 +3,7 @@
 // Both are pre-filled with versions only; nothing is sent until the user sends it. The report itself
 // is in English, for the developer; only the line offering it is in the user's language.
 
-import { DISPLAY_NAME, REPO_URL, SUPPORT_EMAIL } from "../config.ts";
+import { DISPLAY_NAME, SUPPORT_EMAIL, UPSTREAM_URL } from "../config.ts";
 import { t, tNodes } from "../i18n.ts";
 import { h } from "./h.ts";
 
@@ -33,7 +33,7 @@ export function reportLinks(details: ReportDetails): { github: string; email: st
   // URLSearchParams encodes spaces as "+", which mail apps show as is
   const mail = `subject=${encodeURIComponent(`${DISPLAY_NAME}: problem report`)}&body=${encodeURIComponent(body)}`;
 
-  return { github: `${REPO_URL}/issues/new?${form}`, email: `mailto:${SUPPORT_EMAIL}?${mail}` };
+  return { github: `${UPSTREAM_URL}/issues/new?${form}`, email: `mailto:${SUPPORT_EMAIL}?${mail}` };
 }
 
 /** Chromium's User-Agent Client Hints; the user-agent string itself always says macOS 10.15.7. */

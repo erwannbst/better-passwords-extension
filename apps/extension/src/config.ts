@@ -3,14 +3,19 @@
 export const DISPLAY_NAME = "Better Passwords";
 // The stores' title and summary are messages (public/_locales), in each language.
 
-export const REPO_URL = "https://github.com/fanckush/better-passwords-extension";
+/** Self-built fork: setup commands, docs and build instructions come from this repository, at BUILD_REF. */
+export const REPO_URL = "https://github.com/erwannbst/better-passwords-extension";
+/** The reviewed branch these builds come from. */
+export const BUILD_REF = "self-built";
+/** Problem reports still go to the original project. */
+export const UPSTREAM_URL = "https://github.com/fanckush/better-passwords-extension";
 /** Where problems can be reported without a GitHub account. */
 export const SUPPORT_EMAIL = "fanckush@gmail.com";
-export const SETUP_COMMAND = `curl -fsSL ${REPO_URL}/raw/main/scripts/setup-mac.sh | sh`;
+export const SETUP_COMMAND = `curl -fsSL ${REPO_URL}/raw/${BUILD_REF}/scripts/setup-mac.sh | sh`;
 /** The same script with --dry-run: it lists what it would write, and changes nothing. */
 export const SETUP_PREVIEW_COMMAND = `${SETUP_COMMAND} -s -- --dry-run`;
 /** The same setup on Windows, for PowerShell. */
-export const WINDOWS_SETUP_COMMAND = `irm ${REPO_URL}/raw/main/scripts/setup-windows.ps1 | iex`;
+export const WINDOWS_SETUP_COMMAND = `irm ${REPO_URL}/raw/${BUILD_REF}/scripts/setup-windows.ps1 | iex`;
 /** Apple Passwords on Windows comes with this app (and its password helper). */
 export const ICLOUD_FOR_WINDOWS_URL = "https://apps.microsoft.com/detail/9PKTQ5699M62";
 
@@ -48,15 +53,14 @@ export const FIREFOX_EXTENSION_ID = "better-passwords@fanckush.github.io";
 /** Pages where the inline menu runs and passwords may be filled (see src/url-policy.ts). */
 export const FILL_MATCHES = ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"];
 
-export const SITE_URL = "https://betterpasswords.app";
-/** The site's plain account of what the extension and the app touch, and how to check it. */
-export const SECURITY_URL = `${SITE_URL}/security`;
+/** What the extension and the app touch, and how to check it. */
+export const SECURITY_URL = `${REPO_URL}/blob/${BUILD_REF}/docs/threat-model.md`;
 
 /**
  * The same optional companion app is used by every extension installation. The site redirects to
  * the newest release (apps/site/worker.js), so where releases live can change without an update.
  */
-export const COMPANION_DOWNLOAD_URL = `${SITE_URL}/download/mac`;
+export const COMPANION_DOWNLOAD_URL = `${REPO_URL}/blob/${BUILD_REF}/BUILD-SELF.md`;
 
 /**
  * Opens the companion app, which then connects the browser that opened it. Its scheme is in the

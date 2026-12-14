@@ -1,5 +1,5 @@
 import "./style.css";
-import { COMPANION_DOWNLOAD_URL, REPO_URL } from "@/src/config.ts";
+import { BUILD_REF, COMPANION_DOWNLOAD_URL, REPO_URL } from "@/src/config.ts";
 import { localizePage, t } from "@/src/i18n.ts";
 import { send } from "@/src/messages.ts";
 import { applySystemAccent } from "@/src/ui/accent.ts";
@@ -72,7 +72,11 @@ async function render() {
       "div",
       { class: "actions" },
       primary,
-      h("a", { class: "button", href: `${REPO_URL}/blob/main/docs/companion.md`, textContent: t("how_it_works") }),
+      h("a", {
+        class: "button",
+        href: `${REPO_URL}/blob/${BUILD_REF}/docs/companion.md`,
+        textContent: t("how_it_works"),
+      }),
     ),
     h("p", {
       class: "fine",
